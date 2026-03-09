@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+pydantic
+requests
+openai-whisper
+torch
+transformers
+peft
+bitsandbytes
+datasets
+trl
+accelerate
+scipy
+tavily-python

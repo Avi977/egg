@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Egg — Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ── SIDEBAR ─────────────────────────────────────────────────────────── -->
+    <aside class="sidebar">
+
+      <!-- Brand -->
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="16" cy="17" rx="11" ry="13" fill="#22C55E" opacity="0.15" />
+            <ellipse cx="16" cy="17" rx="11" ry="13" stroke="#22C55E" stroke-width="1.5" />
+            <ellipse cx="16" cy="13" rx="6" ry="7" fill="#22C55E" opacity="0.25" />
+            <circle cx="16" cy="10" r="2" fill="#22C55E" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Egg</span>
+          <span class="brand-tagline">Control Center</span>
+        </div>
+        <div class="status-indicator" id="status-dot" title="Connection status">
+          <div class="status-pulse"></div>
+        </div>
+      </div>
+
+      <!-- Colab URL -->
+      <div class="sidebar-section">
+        <div class="section-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path
+              d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          Colab Endpoint
+        </div>
+        <div class="url-field">
+          <input type="text" id="colab-url-input" class="url-input" placeholder="https://xxxx.ngrok-free.app"
+            autocomplete="off" spellcheck="false" />
+          <button class="url-connect-btn" id="connect-btn" title="Connect">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="13 17 18 12 13 7" />
+              <polyline points="6 17 11 12 6 7" />
+            </svg>
+          </button>
+        </div>
+        <p class="status-text" id="colab-status-text">Waiting for endpoint</p>
+      </div>
+
+      <!-- Mode -->
+      <div class="sidebar-section">
+        <div class="section-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          Mode
+        </div>
+        <div class="mode-grid">
+          <button class="mode-card active" data-mode="fast" id="mode-fast">
+            <div class="mode-card-icon" style="color: #F59E0B">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <div class="mode-card-label">Fast</div>
+            <div class="mode-card-desc">Quick answers</div>
+          </button>
+          <button class="mode-card" data-mode="thinking" id="mode-thinking">
+            <div class="mode-card-icon" style="color: #818CF8">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <div class="mode-card-label">Think</div>
+            <div class="mode-card-desc">Deep reasoning</div>
+          </button>
+          <button class="mode-card" data-mode="coding" id="mode-coding">
+            <div class="mode-card-icon" style="color: #22C55E">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <div class="mode-card-label">Code</div>
+            <div class="mode-card-desc">Precise output</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Adapter -->
+      <div class="sidebar-section">
+        <div class="section-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+          </svg>
+          LoRA Adapter
+        </div>
+        <div class="adapter-list" id="adapter-list">
+          <button class="adapter-pill active" data-adapter="base">base</button>
+          <button class="adapter-pill" data-adapter="egg-persona">egg-persona</button>
+          <button class="adapter-pill" data-adapter="egg-coding">egg-coding</button>
+          <button class="adapter-pill" data-adapter="egg-task">egg-task</button>
+          <button class="adapter-pill" data-adapter="egg-reasoning">egg-reasoning</button>
+        </div>
+      </div>
+
+      <!-- Weights -->
+      <div class="sidebar-section">
+        <div class="section-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="21" x2="4" y2="14" />
+            <line x1="4" y1="10" x2="4" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12" y2="3" />
+            <line x1="20" y1="21" x2="20" y2="16" />
+            <line x1="20" y1="12" x2="20" y2="3" />
+            <line x1="1" y1="14" x2="7" y2="14" />
+            <line x1="9" y1="8" x2="15" y2="8" />
+            <line x1="17" y1="16" x2="23" y2="16" />
+          </svg>
+          Generation Weights
+        </div>
+
+        <div class="weight-row">
+          <div class="weight-meta"><span>Temperature</span><code id="val-temperature">0.30</code></div>
+          <input type="range" class="weight-slider" id="slider-temperature" min="0.01" max="1.5" step="0.01"
+            value="0.30" />
+          <div class="weight-range-labels"><span>Precise</span><span>Random</span></div>
+        </div>
+
+        <div class="weight-row">
+          <div class="weight-meta"><span>Max Tokens</span><code id="val-max_new_tokens">256</code></div>
+          <input type="range" class="weight-slider" id="slider-max_new_tokens" min="64" max="2048" step="64"
+            value="256" />
+          <div class="weight-range-labels"><span>Short</span><span>Long</span></div>
+        </div>
+
+        <div class="weight-row">
+          <div class="weight-meta"><span>Top-p</span><code id="val-top_p">0.85</code></div>
+          <input type="range" class="weight-slider" id="slider-top_p" min="0.1" max="1.0" step="0.01" value="0.85" />
+          <div class="weight-range-labels"><span>Focused</span><span>Diverse</span></div>
+        </div>
+
+        <div class="weight-row">
+          <div class="weight-meta"><span>Rep. Penalty</span><code id="val-repetition_penalty">1.10</code></div>
+          <input type="range" class="weight-slider" id="slider-repetition_penalty" min="1.0" max="1.5" step="0.01"
+            value="1.10" />
+          <div class="weight-range-labels"><span>Off</span><span>Strong</span></div>
+        </div>
+
+        <button class="apply-btn" id="apply-weights-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Apply Weights
+        </button>
+      </div>
+
+      <!-- Memory -->
+      <div class="sidebar-section">
+        <div class="section-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          Memory
+        </div>
+        <div class="memory-row">
+          <span class="turn-count" id="history-count">0 turns</span>
+          <div class="memory-btns">
+            <button class="ghost-btn" id="view-memory-btn">View</button>
+            <button class="ghost-btn danger" id="clear-memory-btn">Clear</button>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ── MAIN ────────────────────────────────────────────────────────────── -->
+    <main class="main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="mode-badge" id="chat-mode-badge" data-mode="fast">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            Fast Mode
+          </span>
+          <span class="adapter-badge" id="chat-adapter-badge">base</span>
+        </div>
+        <button class="ghost-btn small" id="clear-history-btn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6M14 11v6" />
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+          </svg>
+          Clear chat
+        </button>
+      </header>
+
+      <!-- Messages -->
+      <div class="messages" id="messages">
+        <div class="message assistant">
+          <div class="msg-avatar">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="16" cy="17" rx="9" ry="11" fill="#22C55E" opacity="0.2" />
+              <ellipse cx="16" cy="17" rx="9" ry="11" stroke="#22C55E" stroke-width="1.5" />
+              <circle cx="16" cy="11" r="2.5" fill="#22C55E" />
+            </svg>
+          </div>
+          <div class="msg-content">
+            <div class="msg-name">Egg</div>
+            <div class="msg-bubble">
+              <p>Hey Ace. I'm live on <code>localhost:7860</code>.</p>
+              <p>Paste your Colab ngrok URL on the left to connect the brain, then ask me anything. I can read files
+                from your <code>Master Antigravity</code> folder.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="input-dock">
+        <div class="input-wrap">
+          <textarea id="user-input" class="chat-input" rows="1" placeholder="Ask Egg something..."></textarea>
+          <button class="send-btn" id="send-btn" title="Send (Enter)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Enter to send · Shift+Enter for newline</p>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Memory Modal -->
+  <div class="modal-backdrop hidden" id="memory-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <span>Memory</span>
+        <button class="ghost-btn small" id="close-memory-modal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <pre class="modal-body" id="memory-content">Loading...</pre>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
